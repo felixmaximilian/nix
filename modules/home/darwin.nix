@@ -1,4 +1,9 @@
-{ pkgs, user, config, ... }:
+{
+  pkgs,
+  user,
+  config,
+  ...
+}:
 {
   imports = [
     ./shared.nix
@@ -35,7 +40,8 @@
   };
 
   home.file = {
-    ".ssh/id_github_felixmaximilian.pub".source = ../../secrets/public_keys/id_github_felixmaximilian.pub;
+    ".ssh/id_github_felixmaximilian.pub".source =
+      ../../secrets/public_keys/id_github_felixmaximilian.pub;
     ".ssh/yaak_gpu_cluster.pub".source = ../../secrets/public_keys/yaak_gpu_cluster.pub;
   };
 
@@ -171,7 +177,7 @@
           "1" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^DELL U2422H$"
             "^BenQ RD320U$"
@@ -180,7 +186,7 @@
           "2" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^DELL U2422H$"
             "^BenQ RD320U$"
@@ -189,7 +195,7 @@
           "3" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^BenQ RD320U$"
             "built-in"
@@ -197,7 +203,7 @@
           "4" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^BenQ RD320U$"
             "built-in"
@@ -205,7 +211,7 @@
           "5" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^BenQ RD320U$"
             "built-in"
@@ -213,12 +219,15 @@
           "6" = [
             "^DELL .*"
             "^DELL P3222QE$"
-	    "^U32H85x$"
+            "^U32H85x$"
             "^PHL 346B1C$"
             "^BenQ RD320U$"
             "built-in"
           ];
-          "7" = [ "^DELL P3222QE$" "built-in" ];
+          "7" = [
+            "^DELL P3222QE$"
+            "built-in"
+          ];
           "8" = [ "built-in" ];
           "9" = [ "built-in" ];
           "10" = [ "built-in" ];
