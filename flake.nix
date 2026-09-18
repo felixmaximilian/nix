@@ -223,12 +223,18 @@
               };
             };
             mkDeltaNode = mkNode "aarch64-linux";
+            mkMlNode = mkNode "x86_64-linux";
           in
           {
             delta-emc1 = mkDeltaNode "delta-emc1.kit";
             delta-dev1 = mkDeltaNode "delta-dev1.kit";
             delta-dev2 = mkDeltaNode "delta-dev2.kit";
-            berghain = mkNode "x86_64-linux" "berghain.ml";
+            aboutblank = mkMlNode "aboutblank.ml";
+            renate = mkMlNode "renate.ml";
+            berghain = mkMlNode "berghain.ml";
+            tresor = mkMlNode "tresor.ml";
+            sisyphos = mkMlNode "sisyphos.ml";
+            kitkat = mkMlNode "kitkat.ml";
           };
       };
 
