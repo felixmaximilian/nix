@@ -28,6 +28,7 @@
         window-padding-balance = true;
         unfocused-split-opacity = 0.85;
         font-thicken = true;
+        cursor-style-blink = false;
       };
     };
     sioyek = {
