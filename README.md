@@ -11,8 +11,9 @@ nh home switch ~/.config/nix
 # fallback / explicit config name:
 home-manager switch --flake ~/.config/nix#max@Maxs-Yaak-Device
 
-# nix-darwin: system-level settings (config is named "mbp")
-nh darwin switch ~/.config/nix
+# nix-darwin: system-level settings (config is named "mbp", which is not the
+# hostname — nh defaults to darwinConfigurations.<hostname>, so -H is required)
+nh darwin switch ~/.config/nix -H mbp
 # fallback:
 sudo darwin-rebuild switch --flake ~/.config/nix#mbp
 
