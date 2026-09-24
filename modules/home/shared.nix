@@ -84,6 +84,12 @@
           shell_snapshot = true;
           unified_exec = true;
         };
+        # Codex persists per-directory trust into config.toml, which
+        # home-manager renders read-only into the nix store. Declare trusted
+        # roots here so it never needs to write them at runtime.
+        projects = {
+          "${config.home.homeDirectory}/Code".trust_level = "trusted";
+        };
       };
     };
 
