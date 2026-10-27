@@ -12,7 +12,9 @@
         focus-follows-mouse = true;
         shell-integration-features = "sudo,ssh-env,ssh-terminfo";
 
-        macos-option-as-alt = true;
+        # "left" (not true) so the RIGHT Option key stays unclaimed by Ghostty
+        # and still reaches AeroSpace for window-management bindings.
+        macos-option-as-alt = "left";
         macos-non-native-fullscreen = true;
         window-save-state = "never";
         keybind = [ "global:cmd+grave_accent=toggle_quick_terminal" ];
