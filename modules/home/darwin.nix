@@ -265,11 +265,11 @@
   # keys Accessibility on path + code identity and the grant never survives.
   # Point the agent at the stable copy under ~/Applications instead, which is
   # byte-identical and is the bundle the grant is attached to.
-  launchd.agents.aerospace.config.ProgramArguments = lib.mkForce [
-    "/bin/sh"
-    "-c"
-    "/bin/wait4path /nix/store && exec '${config.home.homeDirectory}/Applications/Home Manager Apps/AeroSpace.app/Contents/MacOS/AeroSpace'"
-  ];
+  # The module sets `Program` (Home Manager wraps it in its own
+  # `sh -c "wait4path … && exec <Program>"`), so override that key, not
+  # ProgramArguments — the latter is appended as arguments and breaks the exec.
+  launchd.agents.aerospace.config.Program =
+    lib.mkForce "${config.home.homeDirectory}/Applications/Home Manager Apps/AeroSpace.app/Contents/MacOS/AeroSpace";
 
   stylix.fonts.sizes.terminal = 14;
 }
