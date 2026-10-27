@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   user,
   config,
   ...
@@ -98,12 +99,23 @@
       enable = true;
       launchd.enable = true;
       settings = {
+        # Home Manager's launchd agent owns startup (the module asserts this
+        # must stay false), so only one instance runs.
+        start-at-login = false;
+        # Nested containers keep the parent's orientation. With flatten, N
+        # windows then tile as N even columns instead of 1/2 + 1/4 + 1/4.
+        enable-normalization-opposite-orientation-for-nested-containers = false;
         mode.main.binding = {
           alt-enter = "exec-and-forget open -n -a ghostty";
           alt-o = "exec-and-forget open -n -b com.google.Chrome";
           alt-q = "close --quit-if-last-window";
           alt-slash = "layout tiles horizontal vertical";
           alt-comma = "layout accordion horizontal vertical";
+          # AeroSpace's own fullscreen: fills the monitor but stays in the
+          # workspace tree, so toggling off restores the previous tile.
+          alt-f = "fullscreen";
+          # Un-nest the current workspace's tree (also on service mode "r").
+          alt-shift-r = "flatten-workspace-tree";
           alt-h = "focus --boundaries all-monitors-outer-frame --boundaries-action stop left";
           alt-j = "focus --boundaries all-monitors-outer-frame --boundaries-action stop down";
           alt-k = "focus --boundaries all-monitors-outer-frame --boundaries-action stop up";
@@ -247,6 +259,17 @@
 
     ghostty.package = pkgs.ghostty-bin;
   };
+
+  # Home Manager's agent launches the /nix/store bundle, whose path changes on
+  # every aerospace upgrade. The app is ad-hoc signed with no Team ID, so macOS
+  # keys Accessibility on path + code identity and the grant never survives.
+  # Point the agent at the stable copy under ~/Applications instead, which is
+  # byte-identical and is the bundle the grant is attached to.
+  launchd.agents.aerospace.config.ProgramArguments = lib.mkForce [
+    "/bin/sh"
+    "-c"
+    "/bin/wait4path /nix/store && exec '${config.home.homeDirectory}/Applications/Home Manager Apps/AeroSpace.app/Contents/MacOS/AeroSpace'"
+  ];
 
   stylix.fonts.sizes.terminal = 14;
 }
