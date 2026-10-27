@@ -47,6 +47,10 @@
 
   environment.systemPackages = with pkgs; [ nextdns ];
 
+  # TouchID for sudo. Also satisfies sudo when there is no TTY to type a
+  # password into (editors, agents, `nh` shelling out repeatedly).
+  security.pam.services.sudo_local.touchIdAuth = true;
+
   users.users."${user}" = {
     home = "/Users/${user}";
     shell = pkgs.nushell;
