@@ -23,7 +23,9 @@
       rsync
       age
       sops
-      lumen.packages.${pkgs.stdenv.hostPlatform.system}.lumen
+      (lumen.packages.${pkgs.stdenv.hostPlatform.system}.lumen.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libgit2 ];
+      }))
     ];
 
     sessionVariables = {
@@ -51,7 +53,13 @@
 
     codex = {
       enable = true;
-      package = llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+      package =
+        if pkgs.stdenv.hostPlatform.isLinux then
+          llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex.overrideAttrs (old: {
+            buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.openssl ];
+          })
+        else
+          llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
       settings = {
         model = "gpt-5.5";
         model_reasoning_effort = "xhigh";
@@ -251,7 +259,78 @@
 
     starship = {
       enable = true;
-      settings.format = "$username$hostname$directory$git_branch$git_state$nix_shell$direnv$python\n$character";
+      settings = {
+        format = "[](#9A348E)$username$hostname[](bg:#DA627D fg:#9A348E)$directory[](fg:#DA627D bg:#FCA17D)$git_branch$git_status$git_state[](fg:#FCA17D bg:#86BBD8)$nix_shell$direnv$python$nodejs$rust$golang[](fg:#86BBD8 bg:#06969A)$docker_context[](fg:#06969A bg:#33658A)$time[ ](fg:#33658A)\n$character";
+        username = {
+          show_always = true;
+          style_user = "bg:#9A348E";
+          style_root = "bg:#9A348E";
+          format = "[$user ]($style)";
+        };
+        hostname = {
+          ssh_only = true;
+          style = "bg:#9A348E";
+          format = "[on $hostname ]($style)";
+        };
+        directory = {
+          style = "bg:#DA627D";
+          format = "[ $path ]($style)";
+          truncation_length = 3;
+          truncation_symbol = "…/";
+        };
+        git_branch = {
+          symbol = "";
+          style = "bg:#FCA17D";
+          format = "[ $symbol $branch ]($style)";
+        };
+        git_status = {
+          style = "bg:#FCA17D";
+          format = "[$all_status$ahead_behind ]($style)";
+        };
+        git_state = {
+          style = "bg:#FCA17D";
+          format = "[ $state( $progress_current/$progress_total) ]($style)";
+        };
+        nix_shell = {
+          style = "bg:#86BBD8";
+          format = "[ nix ($name) ]($style)";
+        };
+        direnv = {
+          style = "bg:#86BBD8";
+          format = "[ direnv ]($style)";
+          disabled = false;
+        };
+        python = {
+          style = "bg:#86BBD8";
+          format = "[ python ($version )(\\($virtualenv\\)) ]($style)";
+        };
+        nodejs = {
+          symbol = "";
+          style = "bg:#86BBD8";
+          format = "[ $symbol ($version) ]($style)";
+        };
+        rust = {
+          symbol = "";
+          style = "bg:#86BBD8";
+          format = "[ $symbol ($version) ]($style)";
+        };
+        golang = {
+          symbol = "";
+          style = "bg:#86BBD8";
+          format = "[ $symbol ($version) ]($style)";
+        };
+        docker_context = {
+          symbol = "";
+          style = "bg:#06969A";
+          format = "[ $symbol $context ]($style)";
+        };
+        time = {
+          disabled = false;
+          time_format = "%R";
+          style = "bg:#33658A";
+          format = "[ ♥ $time ]($style)";
+        };
+      };
     };
 
     nushell = {
@@ -726,8 +805,8 @@
     base16Scheme = "${pkgs.base16-schemes}/share/themes/evenok-dark.yaml";
     fonts = {
       monospace = {
-        package = pkgs.iosevka;
-        name = "Iosevka";
+        package = pkgs.nerd-fonts.iosevka;
+        name = "Iosevka Nerd Font";
       };
     };
     autoEnable = false;

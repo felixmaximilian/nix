@@ -77,7 +77,6 @@
       "alfred"
       "discord"
       "docker"
-      "jordanbaird-ice"
       "meetingbar"
       "microsoft-teams"
       "obsidian"

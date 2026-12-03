@@ -229,6 +229,7 @@
             delta-emc1 = mkDeltaNode "delta-emc1.kit";
             delta-dev1 = mkDeltaNode "delta-dev1.kit";
             delta-dev2 = mkDeltaNode "delta-dev2.kit";
+            delta-devcar-v2 = mkDeltaNode "delta-devcar-v2.kit";
             aboutblank = mkMlNode "aboutblank.ml";
             renate = mkMlNode "renate.ml";
             berghain = mkMlNode "berghain.ml";

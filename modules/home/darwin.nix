@@ -119,6 +119,11 @@
         "kitkat.ml".HostName = "192.168.207.239";
         "delta-dev1.kit".HostName = "192.168.144.35";
         "delta-dev2.kit".HostName = "192.168.144.31";
+        "delta-devkit.kit".HostName = "172.30.0.132";
+        "delta-devcar-v2.kit" = {
+          HostName = "172.30.0.154";
+          User = "max";
+        };
         "delta-emc1.kit".HostName = "172.30.0.40";
       };
     };
@@ -298,6 +303,12 @@
   # ProgramArguments — the latter is appended as arguments and breaks the exec.
   launchd.agents.aerospace.config.Program =
     lib.mkForce "${config.home.homeDirectory}/Applications/Home Manager Apps/AeroSpace.app/Contents/MacOS/AeroSpace";
+
+  # Ghostty's "Secure Keyboard Entry" menu toggle persists here. While secure
+  # input is held, macOS drops Option-only global hotkeys, which kills every
+  # AeroSpace binding whenever Ghostty is focused. Pin it off; password prompts
+  # still get secure input via macos-auto-secure-input.
+  targets.darwin.defaults."com.mitchellh.ghostty".SecureInput = false;
 
   stylix.fonts.sizes.terminal = 14;
 }
