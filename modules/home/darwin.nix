@@ -47,6 +47,34 @@
   };
 
   programs = {
+    # Avoid retrying a panicking Atuin history job after a terminal hangup.
+    atuin.enableNushellIntegration = false;
+    nushell.extraConfig = lib.mkOrder 2000 ''
+      source ${
+        let
+          atuin = config.programs.atuin;
+          asyncHistoryEnd = lib.concatStringsSep "\n" [
+            "    if (version).minor >= 104 or (version).major > 0 {"
+            "        job spawn {"
+            "            ^atuin history end --hook $'--exit=($env.LAST_EXIT_CODE)' -- $env.ATUIN_HISTORY_ID | complete"
+            "        } | ignore"
+            "    } else {"
+            "        do { atuin history end --hook $'--exit=($last_exit)' -- $env.ATUIN_HISTORY_ID } | complete"
+            "    }"
+          ];
+          syncHistoryEnd = "    ^atuin history end --hook $'--exit=($last_exit)' -- $env.ATUIN_HISTORY_ID | complete | ignore";
+        in
+        pkgs.runCommand "atuin-nushell-config.nu"
+          { nativeBuildInputs = [ pkgs.writableTmpDirAsHomeHook ]; }
+          ''
+            ${lib.getExe atuin.package} init nu ${lib.escapeShellArgs atuin.flags} > "$out"
+            substituteInPlace "$out" --replace-fail \
+              ${lib.escapeShellArg asyncHistoryEnd} \
+              ${lib.escapeShellArg syncHistoryEnd}
+          ''
+      }
+    '';
+
     ssh = {
       enable = true;
       enableDefaultConfig = false;
